@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Core | Portfolio & Contacto</title>
+    
+    <link href="/static/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    {% include 'components/navbar.html' %}
+    <main class="flex-shrink-0">
+        <div class="hero-section text-center">
+            <div class="container">
+                <h1 class="fw-bold mb-3">
+                    <i class="bi bi-info-circle-fill text-primary"></i> <span class="lang-text" data-es="Sobre el Proyecto & Autor" data-en="About the Project & Author">Sobre el Proyecto & Autor</span>
+                </h1>
+                <p class="lead opacity-75 mb-0 mx-auto lang-text" style="max-width: 800px;" data-es="Desarrollo de Trabajo de Fin de Grado (TFG). Aplicación web para el cálculo de la afinidad semántica entre documentos mediante modelos de referencia generalizables." data-en="Bachelor's Thesis (TFG) Development. Web application for calculating semantic affinity between documents using generalizable reference models.">
+                    Desarrollo de Trabajo de Fin de Grado (TFG). Aplicación web para el cálculo de la afinidad semántica entre documentos mediante modelos de referencia generalizables.
+                </p>
+            </div>
+        </div>
+
+        <div class="container py-5">
+            <div class="row g-5">
+                
+                <div class="col-lg-4">
+                    <div class="position-sticky" style="top: 2rem;">
+                        
+                        <div class="card border-0 shadow-sm mb-4 bg-body-tertiary text-center px-4 pb-4">
+                            <img src="/static/img/perfil.jpg" alt="Foto de Alejandro" class="mx-auto shadow-sm mt-4 rounded-circle" style="width: 110px; height: 110px; object-fit: cover;">
+                            <h4 class="fw-bold mt-3 mb-1">Alejandro Romero Delgado</h4>
+                            <p class="text-primary fw-semibold mb-4" style="font-size: 0.9rem;">Software Engineer & Data Scientist</p>
+                            
+                            <p class="text-start text-muted mb-4 small text-justify lang-text" data-es="Apasionado por la Inteligencia Artificial y el desarrollo Full-Stack. Creador de esta arquitectura agnóstica capaz de inferir la densidad semántica de documentos utilizando técnicas avanzadas de Machine Learning." data-en="Passionate about Artificial Intelligence and Full-Stack development. Creator of this agnostic architecture capable of inferring the semantic density of documents using advanced Machine Learning techniques.">
+                                Apasionado por la Inteligencia Artificial y el desarrollo Full-Stack. Creador de esta arquitectura agnóstica capaz de inferir la densidad semántica de documentos utilizando técnicas avanzadas de Machine Learning.
+                            </p>
+
+                            <h6 class="fw-bold text-start mb-3 small">
+                                <i class="bi bi-braces text-primary"></i> <span class="lang-text" data-es="Stack del Proyecto" data-en="Project Stack">Stack del Proyecto</span>
+                            </h6>
+                            <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+                                <span class="badge bg-dark opacity-75">Python</span>
+                                <span class="badge bg-dark opacity-75">FastAPI</span>
+                                <span class="badge bg-dark opacity-75">Pandas</span>
+                                <span class="badge bg-dark opacity-75">NLTK / SpaCy</span>
+                                <span class="badge bg-dark opacity-75">Vanilla JS</span>
+                                <span class="badge bg-dark opacity-75">Bootstrap 5</span>
+                            </div>
+
+                            <div class="mt-auto border-top border-secondary-subtle pt-3">
+                                <h6 class="fw-bold text-muted mb-3 small lang-text" data-es="Conecta conmigo" data-en="Connect with me">Conecta conmigo</h6>
+                                <div class="d-flex justify-content-center gap-2">
+                                    <a href="https://github.com/diialex" target="_blank" class="btn btn-outline-secondary btn-sm px-2" title="GitHub"><i class="bi bi-github"></i></a>
+                                    <a href="https://linkedin.com/in/alex-romero-delgado" target="_blank" class="btn btn-outline-primary btn-sm px-2" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                                    <a href="mailto:alexromeroginer@gmail.com" class="btn btn-outline-danger btn-sm px-2" title="Email"><i class="bi bi-envelope-fill"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card border-0 shadow-sm mb-4 bg-body-tertiary">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-primary mb-3">
+                                    <i class="bi bi-flag-fill"></i> <span class="lang-text" data-es="Contexto Original" data-en="Original Context">Contexto Original</span>
+                                </h5>
+                                <p class="text-muted small text-justify">
+                                    <span class="lang-text" data-es="Originalmente, la herramienta fue concebida en el marco del proyecto" data-en="Originally, the tool was conceived within the framework of the project">Originalmente, la herramienta fue concebida en el marco del proyecto</span> <em>Universities for Sustainable Development (USD)</em> <span class="lang-text" data-es="para medir la afinidad semántica entre documentos y los 17 Objetivos de Desarrollo Sostenible (ODS) y sus 169 metas." data-en="to measure the semantic affinity between documents and the 17 Sustainable Development Goals (SDGs) and their 169 targets.">para medir la afinidad semántica entre documentos y los 17 Objetivos de Desarrollo Sostenible (ODS) y sus 169 metas.</span>
+                                </p>
+                                <p class="text-muted small text-justify mb-0">
+                                    <span class="lang-text" data-es="El objetivo de este TFG ha sido" data-en="The goal of this TFG has been to">El objetivo de este TFG ha sido</span> <strong><span class="lang-text" data-es="evolucionar, refactorizar y generalizar" data-en="evolve, refactor, and generalize">evolucionar, refactorizar y generalizar</span></strong> <span class="lang-text" data-es="esta arquitectura, desacoplándola del dominio de los ODS para permitir auditar textos frente a cualquier matriz de conocimiento u ontología personalizada mediante técnicas de PLN." data-en="this architecture, decoupling it from the SDG domain to allow auditing texts against any knowledge matrix or custom ontology using NLP techniques.">esta arquitectura, desacoplándola del dominio de los ODS para permitir auditar textos frente a cualquier matriz de conocimiento u ontología personalizada mediante técnicas de PLN.</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="card border-0 shadow-sm bg-body-tertiary mb-4">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold text-success mb-3">
+                                    <i class="bi bi-tools"></i> <span class="lang-text" data-es="Mejoras Implementadas" data-en="Implemented Improvements">Mejoras Implementadas</span>
+                                </h5>
+                                <ul class="text-muted small ps-3 mb-0">
+                                    <li class="mb-2"><strong><span class="lang-text" data-es="Generalización de Datos:" data-en="Data Generalization:">Generalización de Datos:</span></strong> <span class="lang-text" data-es="Ingesta dinámica mediante contratos de datos (.xlsx)." data-en="Dynamic ingestion through data contracts (.xlsx).">Ingesta dinámica mediante contratos de datos (.xlsx).</span></li>
+                                    <li class="mb-2"><strong><span class="lang-text" data-es="Modernización de API:" data-en="API Modernization:">Modernización de API:</span></strong> <span class="lang-text" data-es="Arquitectura RESTful moderna para entrenamiento y auditoría." data-en="Modern RESTful architecture for training and auditing.">Arquitectura RESTful moderna para entrenamiento y auditoría.</span></li>
+                                    <li class="mb-2"><strong><span class="lang-text" data-es="Preprocesado de PDFs:" data-en="PDF Preprocessing:">Preprocesado de PDFs:</span></strong> <span class="lang-text" data-es="Mejora en la extracción de texto en documentos complejos." data-en="Improved text extraction in complex documents.">Mejora en la extracción de texto en documentos complejos.</span></li>
+                                    <li><strong><span class="lang-text" data-es="Soporte Multi-idioma:" data-en="Multi-language Support:">Soporte Multi-idioma:</span></strong> <span class="lang-text" data-es="Motor de Tokenización y Tagging ampliado." data-en="Expanded Tokenization and Tagging engine.">Motor de Tokenización y Tagging ampliado.</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="mb-5">
+                        <h2 class="fw-bold mb-4 border-bottom pb-2 lang-text" data-es="Metodología NLP" data-en="NLP Methodology">Metodología NLP</h2>
+                        <p class="text-muted text-justify mb-4 lang-text" data-es="El cálculo de la afinidad es un proceso que conlleva la aplicación combinada de técnicas de Procesamiento de Lenguaje Natural y analítica de textos. La arquitectura del sistema se divide en dos fases bien diferenciadas:" data-en="The affinity calculation is a process that involves the combined application of Natural Language Processing and text analytics techniques. The system architecture is divided into two distinct phases:">
+                            El cálculo de la afinidad es un proceso que conlleva la aplicación combinada de técnicas de Procesamiento de Lenguaje Natural y analítica de textos. La arquitectura del sistema se divide en dos fases bien diferenciadas:
+                        </p>
+
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="card h-100 border-primary border-opacity-25 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <h5 class="fw-bold text-primary">
+                                            <i class="bi bi-1-circle-fill"></i> <span class="lang-text" data-es="Fase 1: Entrenamiento" data-en="Phase 1: Training">Fase 1: Entrenamiento</span>
+                                        </h5>
+                                        <h6 class="text-muted mb-3 lang-text" data-es="Modelado del documento de referencia" data-en="Reference document modeling">Modelado del documento de referencia</h6>
+                                        <p class="small text-muted text-justify lang-text" data-es="A partir de un Documento de Referencia Estructurado (SRD), se construye una ontología estructurada y atribuida. El proceso somete el texto a:" data-en="From a Structured Reference Document (SRD), a structured and attributed ontology is built. The process subjects the text to:">
+                                            A partir de un Documento de Referencia Estructurado (SRD), se construye una ontología estructurada y atribuida. El proceso somete el texto a:
+                                        </p>
+                                        <ul class="small text-muted mb-0 ps-3">
+                                            <li><strong><span class="lang-text" data-es="Tokenización y Tagging:" data-en="Tokenization & Tagging:">Tokenización y Tagging:</span></strong> <span class="lang-text" data-es="Clasificación POS (Part of Speech)." data-en="POS (Part of Speech) classification.">Clasificación POS (Part of Speech).</span></li>
+                                            <li><strong><span class="lang-text" data-es="Filtering y Stemming:" data-en="Filtering & Stemming:">Filtering y Stemming:</span></strong> <span class="lang-text" data-es="Eliminación de" data-en="Removal of">Eliminación de</span> <em>stopwords</em> <span class="lang-text" data-es="y extracción de raíces (lemas)." data-en="and root extraction (lemmas).">y extracción de raíces (lemas).</span></li>
+                                            <li><strong><span class="lang-text" data-es="Extracción N-Gramas:" data-en="N-Gram Extraction:">Extracción N-Gramas:</span></strong> <span class="lang-text" data-es="Identificación de Bigramas (2G), Trigramas (3G) y Co-ocurrencias (COC)." data-en="Identification of Bigrams (2G), Trigrams (3G), and Co-occurrences (COC).">Identificación de Bigramas (2G), Trigramas (3G) y Co-ocurrencias (COC).</span></li>
+                                            <li><strong><span class="lang-text" data-es="Cálculo de Importancia:" data-en="Importance Calculation:">Cálculo de Importancia:</span></strong> <span class="lang-text" data-es="Producto de la discriminabilidad y la relevancia." data-en="Product of discriminability and relevance.">Producto de la discriminabilidad y la relevancia.</span></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="card h-100 border-success border-opacity-25 shadow-sm">
+                                    <div class="card-body p-4">
+                                        <h5 class="fw-bold text-success">
+                                            <i class="bi bi-2-circle-fill"></i> <span class="lang-text" data-es="Fase 2: Aplicación" data-en="Phase 2: Application">Fase 2: Aplicación</span>
+                                        </h5>
+                                        <h6 class="text-muted mb-3 lang-text" data-es="Cálculo de Afinidad del Documento" data-en="Document Affinity Calculation">Cálculo de Afinidad del Documento</h6>
+                                        <p class="small text-muted text-justify lang-text" data-es="Se procesa el documento objetivo dividiéndolo en frases u oraciones. La herramienta aplica el mismo *pipeline* de PLN para obtener la frecuencia de términos." data-en="The target document is processed by dividing it into sentences or phrases. The tool applies the same NLP pipeline to obtain the term frequency.">
+                                            Se procesa el documento objetivo dividiéndolo en frases u oraciones. La herramienta aplica el mismo *pipeline* de PLN para obtener la frecuencia de términos.
+                                        </p>
+                                        <p class="small text-muted text-justify mb-0 lang-text" data-es="La afinidad de una oración se calcula cruzando sus términos con la importancia definida en el modelo. La afinidad total se obtiene mediante la agregación de todas sus sentencias." data-en="The affinity of a sentence is calculated by matching its terms with the importance defined in the model. Total affinity is obtained by aggregating all its sentences.">
+                                            La afinidad de una oración se calcula cruzando sus términos con la importancia definida en el modelo. La afinidad total se obtiene mediante la agregación de todas sus sentencias.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h2 class="fw-bold mb-4 border-bottom pb-2 lang-text" data-es="Interpretación de la Afinidad" data-en="Affinity Interpretation">Interpretación de la Afinidad</h2>
+                        <p class="text-muted text-justify mb-4 lang-text" data-es="La afinidad es sensible a propiedades semánticas y estructurales (frecuencia, longitud). Dado que no existe un valor máximo universal aplicable, el sistema calcula tres métricas fundamentales para la correcta estandarización:" data-en="Affinity is sensitive to semantic and structural properties (frequency, length). Since there is no universal maximum value applicable, the system calculates three fundamental metrics for proper standardization:">
+                            La afinidad es sensible a propiedades semánticas y estructurales (frecuencia, longitud). Dado que no existe un valor máximo universal aplicable, el sistema calcula tres métricas fundamentales para la correcta estandarización:
+                        </p>
+
+                        <div class="list-group shadow-sm">
+                            <div class="list-group-item p-4 bg-body">
+                                <h6 class="fw-bold text-dark mb-1">
+                                    <i class="bi bi-record-circle text-primary"></i> <span class="lang-text" data-es="1. Afinidad Absoluta" data-en="1. Absolute Affinity">1. Afinidad Absoluta</span>
+                                </h6>
+                                <p class="small text-muted mb-0 lang-text" data-es="Valor bruto de afinidad sin normalizar. Cuantifica la coincidencia directa ponderada entre el documento y el modelo." data-en="Raw, unnormalized affinity value. Quantifies the weighted direct match between the document and the model."> Valor bruto de afinidad sin normalizar. Cuantifica la coincidencia directa ponderada entre el documento y el modelo.</p>
+                            </div>
+                            <div class="list-group-item p-4 bg-body">
+                                <h6 class="fw-bold text-dark mb-1">
+                                    <i class="bi bi-bullseye text-warning"></i> <span class="lang-text" data-es="2. Afinidad de Referencia" data-en="2. Reference Affinity">2. Afinidad de Referencia</span>
+                                </h6>
+                                <p class="small text-muted mb-0 lang-text" data-es='Es la afinidad del texto de referencia consigo mismo. Permite fijar un valor numérico "ideal" en torno al cual la absoluta se considera buena.' data-en="It is the affinity of the reference text with itself. It establishes an 'ideal' numerical value around which absolute affinity is considered good.">Es la afinidad del texto de referencia consigo mismo. Permite fijar un valor numérico "ideal" en torno al cual la absoluta se considera buena.</p>
+                            </div>
+                            <div class="list-group-item p-4 bg-body">
+                                <h6 class="fw-bold text-dark mb-1">
+                                    <i class="bi bi-bar-chart-fill text-success"></i> <span class="lang-text" data-es="3. Afinidad Relativa (Estandarizada)" data-en="3. Relative Affinity (Standardized)">3. Afinidad Relativa (Estandarizada)</span>
+                                </h6>
+                                <p class="small text-muted mb-0">
+                                    <span class="lang-text" data-es="Ratio absoluta/referencia. Esta estandarización indica que" data-en="Absolute/reference ratio. This standardization indicates that">Ratio absoluta/referencia. Esta estandarización indica que</span> <strong><span class="lang-text" data-es="cuanto más se acerque este valor a 1, mayor será la calidad de la alineación semántica" data-en="the closer this value is to 1, the higher the quality of the semantic alignment">cuanto más se acerque este valor a 1, mayor será la calidad de la alineación semántica</span></strong>.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+    {% include 'components/footer.html' %}
+
+    <script src="/static/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+
+</body>
+</html>

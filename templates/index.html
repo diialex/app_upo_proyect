@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semantic Core | NLP Dashboard</title>
+    
+    <link href="/static/bootstrap-5.3.8-dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    
+    <link href="/static/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    {% include 'components/navbar.html' %}
+
+    <div class="hero-section text-center">
+        <div class="container">
+            <h1 class="fw-bold mb-3 lang-text" data-es="Cálculo de Afinidad Semántica" data-en="Semantic Affinity Calculation">
+                Cálculo de Afinidad Semántica
+            </h1>
+            <p class="lead opacity-75 mb-0 mx-auto lang-text" style="max-width: 800px;" data-es="Aplicación web basada en modelos de referencia generalizables para la auditoría inteligente de documentos." data-en="Web application based on generalizable reference models for intelligent document auditing.">
+                Aplicación web basada en modelos de referencia generalizables para la auditoría inteligente de documentos.
+            </p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <ul class="nav nav-tabs mb-4 justify-content-center" id="myTab" role="tablist">
+            <li class="nav-item">
+                <button class="nav-link active fs-5" id="train-tab" data-bs-toggle="tab" data-bs-target="#train" type="button">
+                    <i class="bi bi-database-add"></i> <span class="lang-text" data-es="1. Generar Ontología" data-en="1. Generate Ontology">1. Generar Ontología</span>
+                </button>
+            </li>
+            <li class="nav-item">
+                <button class="nav-link fs-5" id="audit-tab" data-bs-toggle="tab" data-bs-target="#audit" type="button">
+                    <i class="bi bi-file-earmark-pdf"></i> <span class="lang-text" data-es="2. Auditar Documento" data-en="2. Audit Document">2. Auditar Documento</span>
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content" id="myTabContent">
+            
+            <div class="tab-pane fade show active" id="train" role="tabpanel">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 card p-5 shadow">
+                        <h4 class="mb-4 fw-bold"><i class="bi bi-gear-wide-connected" style="color: var(--brand-main);"></i> <span class="lang-text" data-es="Configuración del Modelo" data-en="Model Configuration">Configuración del Modelo</span></h4>
+                        <form id="trainForm">
+                            <div class="row mb-3">
+                                <div class="col-md-8">
+                                    <label class="form-label fw-semibold lang-text" data-es="Nombre del Modelo" data-en="Model Name">Nombre del Modelo</label>
+                                    <input type="text" class="form-control bg-body-tertiary" id="modelName" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-semibold lang-text" data-es="Idioma Core" data-en="Core Language">Idioma Core</label>
+                                    <select class="form-select bg-body-tertiary" id="modelLang">
+                                        <option value="es" class="lang-text" data-es="Español" data-en="Spanish">Español</option>
+                                        <option value="en" class="lang-text" data-es="Inglés" data-en="English" selected>Inglés</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold lang-text" data-es="Descripción del Modelo (Opcional)" data-en="Model Description (Optional)">Descripción del Modelo (Opcional)</label>
+                                <textarea class="form-control bg-body-tertiary lang-ph" id="modelDesc" rows="2" data-ph-es="Describe brevemente su uso..." data-ph-en="Briefly describe its use..." placeholder="Describe brevemente su uso..."></textarea>
+                            </div>
+                            
+                            <div class="row mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold lang-text" data-es="Columna de IDs / Clases" data-en="IDs / Classes Column">Columna de IDs / Clases</label>
+                                    <input type="text" class="form-control bg-body-tertiary" id="colConcepto" value="Concept" required>
+                                    <small class="text-muted mt-1 d-block"><i class="bi bi-info-circle-fill text-warning"></i> <span class="lang-text" data-es="*Ej. 1, 1.1, A.1*" data-en="*E.g., 1, 1.1, A.1*">*Ej. 1, 1.1, A.1*</span></small>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold lang-text" data-es="Columna de descripciones" data-en="Descriptions Column">Columna de descripciones</label>
+                                    <input type="text" class="form-control bg-body-tertiary" id="colTexto" value="Description" required>
+                                    <small class="text-muted mt-1 d-block"><i class="bi bi-info-circle-fill text-warning"></i> <span class="lang-text" data-es="*Texto de entrenamiento*" data-en="*Training text*">*Texto de entrenamiento*</span></small>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4 p-4 border rounded bg-body-tertiary border-dashed text-center position-relative">
+                                <label class="form-label fw-bold d-block fs-5 mb-3">
+                                    <i class="bi bi-file-earmark-excel text-success"></i> <span class="lang-text" data-es="Subir Matriz (.xlsx)" data-en="Upload Matrix (.xlsx)">Subir Matriz (.xlsx)</span>
+                                </label>
+                                <input class="form-control form-control-lg bg-body" type="file" id="excelFile" accept=".xlsx" required>
+                                <small class="text-muted mt-2 d-block"><span class="lang-text" data-es="Ver el" data-en="View the">Ver el</span> <a href="#" data-bs-toggle="modal" data-bs-target="#dataContractModal" class="text-decoration-none lang-text" data-es="formato requerido" data-en="required format">formato requerido</a>.</small>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-brand btn-lg" id="btnTrain">
+                                    <i class="bi bi-cpu-fill"></i> <span class="lang-text" data-es="Procesar y Guardar" data-en="Process and Save">Procesar y Guardar</span>
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div id="trainLoading" class="text-center mt-4 d-none">
+                            <div class="spinner-border spinner-border-lg" style="color: var(--brand-main);" role="status"></div>
+                            <h6 class="mt-3 text-muted lang-text" data-es="Vectorizando espacio semántico..." data-en="Vectorizing semantic space...">Vectorizando espacio semántico...</h6>
+                        </div>
+                        
+                        <div id="trainSuccess" class="alert alert-success mt-4 border-0 shadow-sm d-none">
+                            <h5 class="fw-bold"><i class="bi bi-check-circle-fill"></i> <span class="lang-text" data-es="¡Ontología Activa!" data-en="Active Ontology!">¡Ontología Activa!</span></h5>
+                            <p class="fs-5 text-center bg-body border rounded p-2 font-monospace"><strong id="displayModelId"></strong></p>
+                            <button class="btn btn-success btn-sm mt-2 fw-bold" onclick="exportModel()">
+                                <i class="bi bi-download"></i> <span class="lang-text" data-es="Descargar JSON" data-en="Download JSON">Descargar JSON</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="audit" role="tabpanel">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="card p-4 sticky-top" style="top: 5rem;">
+                            <h5 class="mb-4 fw-bold"><i class="bi bi-file-earmark-pdf" style="color: var(--brand-main);"></i> <span class="lang-text" data-es="Orquestador" data-en="Orchestrator">Orquestador</span></h5>
+                            <form id="uploadForm">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold text-primary lang-text" data-es="Cargar Modelo Existente (.json)" data-en="Load Existing Model (.json)">Cargar Modelo Existente (.json)</label>
+                                    <input type="file" class="form-control form-control-sm mb-2 bg-body-tertiary" id="importJsonFile" accept=".json">
+                                    <button type="button" class="btn btn-sm btn-outline-primary w-100 fw-bold" onclick="importJsonModel()">
+                                        <i class="bi bi-upload"></i> <span class="lang-text" data-es="Restaurar en Servidor" data-en="Restore on Server">Restaurar en Servidor</span>
+                                    </button>
+                                </div>
+                                <hr>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold lang-text" data-es="ID del Modelo Activo" data-en="Active Model ID">ID del Modelo Activo</label>
+                                    <input type="text" class="form-control bg-body-tertiary font-monospace" id="useModelId" placeholder="UUID..." required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold lang-text" data-es="Documento (.pdf)" data-en="Document (.pdf)">Documento (.pdf)</label>
+                                    <input class="form-control bg-body-tertiary" type="file" id="pdfFile" accept=".pdf" required>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-dark btn-lg" id="btnUpload">
+                                        <i class="bi bi-magic"></i> <span class="lang-text" data-es="Extraer Afinidad" data-en="Extract Affinity">Extraer Afinidad</span>
+                                    </button>
+                                </div>
+                            </form>
+                            <div id="loadingBox" class="text-center mt-4 d-none">
+                                <div class="spinner-grow" style="color: var(--brand-main);"></div>
+                                <p class="mt-2 fw-bold lang-text" id="loadingText" data-es="Leyendo tensores..." data-en="Reading tensors...">Leyendo tensores...</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-8">
+                        <div class="card p-4 h-100 shadow">
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h4 class="fw-bold m-0"><i class="bi bi-pie-chart-fill" style="color: var(--brand-main);"></i> <span class="lang-text" data-es="Reporte de Afinidad" data-en="Affinity Report">Reporte de Afinidad</span></h4>
+                            </div>
+
+                            <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 p-3 bg-body-tertiary rounded border border-secondary-subtle">
+                                
+                                <div>
+                                    <input type="file" id="importResultsFile" accept=".json" class="d-none" onchange="importAffinitiesJson()">
+                                    <button type="button" class="btn btn-outline-success fw-bold" onclick="document.getElementById('importResultsFile').click()">
+                                        <i class="bi bi-folder-symlink"></i> <span class="lang-text" data-es="Importar JSON" data-en="Import JSON">Importar JSON</span>
+                                    </button>
+                                </div>
+
+                                <div class="text-center">
+                                    <button type="button" id="btnFullReport" class="btn btn-secondary fw-bold lang-title" data-bs-toggle="modal" data-bs-target="#fullReportModal" disabled data-title-es="Extrae afinidades primero para ver el reporte" data-title-en="Extract affinities first to view the report" title="Extrae afinidades primero para ver el reporte">
+                                        <i class="bi bi-table"></i> <span class="lang-text" data-es="Ver Reporte Académico" data-en="View Academic Report">Ver Reporte Académico</span>
+                                    </button>
+                                </div>
+
+                                <div class="text-end">
+                                    <button type="button" id="btnExportResults" class="btn btn-secondary fw-bold lang-title" disabled onclick="exportResults()" data-title-es="Extrae afinidades primero para exportar" data-title-en="Extract affinities first to export" title="Extrae afinidades primero para exportar">
+                                        <i class="bi bi-file-earmark-arrow-down"></i> <span class="lang-text" data-es="Exportar JSON" data-en="Export JSON">Exportar JSON</span>
+                                    </button>
+                                </div>
+                                
+                            </div>
+                            
+                            <div id="resultsPlaceholder" class="text-center mt-5 pb-5 opacity-50">
+                                <i class="bi bi-bar-chart display-1"></i>
+                                <h5 class="mt-3 fs-5 lang-text" data-es="A la espera de datos" data-en="Waiting for data">A la espera de datos</h5>
+                            </div>
+                            
+                            <div id="dynamicResults" class="d-none">
+                                <div class="row justify-content-center">
+                                    <div class="col-md-10" style="min-height: 400px;">
+                                        <div id="googleDonutChart" style="width: 100%; height: 400px;"></div>
+                                    </div>
+                                </div>
+                                <hr class="my-4" style="border-color: rgba(128,128,128,0.1);">
+                                <h5 class="fw-bold mb-3 fs-5 justify-content-center lang-text" data-es="Desglose de Conceptos (Top 10 detectado)" data-en="Concept Breakdown (Top 10 detected)">Desglose de Conceptos (Top 10 detectado)</h5>
+                                <div class="row" id="customLegendContainer"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+    {% include 'components/modals.html' %}
+    {% include 'components/footer.html' %}
+
+    <script src="/static/bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+
+</body>
+</html>

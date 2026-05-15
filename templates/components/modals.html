@@ -1,0 +1,137 @@
+<div class="modal fade" id="fullReportModal" tabindex="-1" aria-labelledby="fullReportModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content bg-body">
+            <div class="modal-header border-bottom border-secondary-subtle">
+                <h5 class="modal-title fw-bold" id="fullReportModalLabel">
+                    <i class="bi bi-file-earmark-bar-graph-fill" style="color: var(--brand-main);"></i> Reporte Académico Completo <span id="dynamicNodeCount" class="badge bg-secondary fs-6 ms-2"></span>
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                
+                <ul class="nav nav-tabs bg-body-tertiary pt-2 px-3" id="modalTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active fw-bold" id="table-tab" data-bs-toggle="tab" data-bs-target="#modal-table" type="button" role="tab"><i class="bi bi-table"></i> Tabla de Datos</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold" id="graph-rel-tab" data-bs-toggle="tab" data-bs-target="#modal-graph-rel" type="button" role="tab"><i class="bi bi-bar-chart-fill text-primary"></i> Gráfica Absoluta (Azul)</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link fw-bold" id="graph-pct-tab" data-bs-toggle="tab" data-bs-target="#modal-graph-pct" type="button" role="tab"><i class="bi bi-bar-chart-fill text-danger"></i> Gráfica Relativa / Porcentual</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="modalTabsContent">                        
+                    <div class="tab-pane fade show active" id="modal-table" role="tabpanel">
+                        <div class="table-responsive">
+                            <table class="table table-hover table-striped mb-0 border-secondary-subtle">
+                                <thead class="table-dark sticky-top">
+                                    <tr>
+                                        <th class="ps-4">ID Concepto</th>
+                                        <th class="text-end">Afinidad Absoluta (Cruda)</th>
+                                        <th class="text-end text-warning">Afinidad de Referencia (Patrón)</th>
+                                        <th class="text-end text-primary">Afinidad Relativa (Estandarizada)</th>
+                                        <th class="text-end text-danger pe-4">Afinidad Porcentual (Distribución)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fullReportTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade p-3" id="modal-graph-rel" role="tabpanel">
+                        <h5 class="text-center fw-bold text-primary mb-3">Absolute Affinity Value (Raw)</h5>
+                        <div id="fullRelativeChart" style="width: 100%;"></div>
+                    </div>
+
+                    <div class="tab-pane fade p-3" id="modal-graph-pct" role="tabpanel">
+                        <h5 class="text-center fw-bold text-danger mb-3">Relative vs Percentage Distribution</h5>
+                        <div id="fullPercentageChart" style="width: 100%;"></div>
+                    </div>
+
+                </div>
+            </div>
+            <div class="modal-footer border-top border-secondary-subtle bg-body-tertiary">
+                <p class="text-muted small w-100 mb-0"><i class="bi bi-info-circle"></i> <strong>Nota:</strong> Las gráficas replican y expanden la visualización clásica de la metodología original.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="dataContractModal" tabindex="-1" aria-labelledby="dataContractModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content bg-body">
+            <div class="modal-header border-bottom border-secondary-subtle">
+                <h5 class="modal-title fw-bold" id="dataContractModalLabel">
+                    <i class="bi bi-diagram-3-fill" style="color: var(--brand-main);"></i> Estructura de la Ontología Base
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="lead fs-6 mb-4">Para que el Motor Genérico de NLP procese el árbol de conocimiento correctamente, el archivo <strong>.xlsx</strong> debe cumplir las siguientes 3 reglas:</p>
+                
+                <div class="d-flex align-items-start mb-3">
+                    <div class="nav-icon bg-primary-subtle text-primary rounded-circle p-2 me-3">
+                        <i class="bi bi-1-circle-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Fila 1: Nombres de los Tensores</h6>
+                        <p class="text-muted small mb-0">El archivo no puede contener títulos decorativos. La primera fila (Fila 1) debe contener <strong>exclusivamente los nombres de las columnas</strong>. Debes introducir estos mismos nombres en el formulario antes de procesar el modelo.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start mb-3">
+                    <div class="nav-icon bg-success-subtle text-success rounded-circle p-2 me-3">
+                        <i class="bi bi-2-circle-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Jerarquía de Nodos (Padre / Hijo)</h6>
+                        <p class="text-muted small mb-0">El sistema asocia automáticamente las jerarquías semánticas. Usa identificadores simples para las <strong>Categorías Principales</strong> (ej. <code>1</code>, <code>A</code>) y separadores por punto para las <strong>Subcategorías derivadas</strong> (ej. <code>1.1</code>, <code>1.2</code>, <code>A.1</code>).</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start mb-4">
+                    <div class="nav-icon bg-warning-subtle text-warning rounded-circle p-2 me-3">
+                        <i class="bi bi-3-circle-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Continuidad Textual</h6>
+                        <p class="text-muted small mb-0">Evita filas en blanco, vacías e intercaladas. Las celdas de descripción deben contener texto continuo para que el cálculo de entropía y extracción de n-gramas sea preciso.</p>
+                    </div>
+                </div>
+
+                <div class="bg-body-tertiary p-3 rounded border border-secondary-subtle">
+                    <h6 class="fw-bold mb-2 fs-6"><i class="bi bi-table"></i> Ejemplo de Estructura Jerárquica Válida:</h6>
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered border-secondary-subtle mb-0 text-muted" style="font-size: 0.8rem;">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>ID_Clase (A)</th>
+                                    <th>Texto_Descriptivo (B)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="fw-bold">1</td>
+                                    <td>Regulación sobre la protección de datos personales.</td>
+                                </tr>
+                                <tr>
+                                    <td class="ps-3">1.1</td>
+                                    <td>Sanciones aplicables por la vulneración de datos a terceros...</td>
+                                </tr>
+                                <tr>
+                                    <td class="fw-bold">2</td>
+                                    <td>Normativa de seguridad laboral en la industria.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-top border-secondary-subtle">
+                <button type="button" class="btn btn-brand" data-bs-dismiss="modal">Entendido</button>
+            </div>
+        </div>
+    </div>
+</div>
