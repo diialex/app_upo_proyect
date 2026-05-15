@@ -38,3 +38,44 @@ La aplicación está diseñada para ejecutarse en entornos inmutables mediante c
    ```bash
    git clone [https://github.com/tu-usuario/ARD_TAD_TFG.git](https://github.com/tu-usuario/ARD_TAD_TFG.git)
    cd ARD_TAD_TFG
+
+2. Construir la  imagen Docker (descargará los modelos de spaCy y NLTK durante la compilación):
+   ```bash
+   docker build -t semantic-core .
+
+3. Levantar el contenedor exponiendo el puerto de la API:
+   ```bash
+   docker run -p 8000:8000 semantic-core
+
+4. Acceder a http://localhost:8000 navegador web
+
+
+### Opción B: Ejecución local
+
+1. Crear un entorno virtual de Python (3.11 recomendado) e instalar las dependencias:
+   ```bash
+   pip install -r requirements.txt
+
+2. Descargar los modelos neuronales base de forma manual:
+   ```bash
+   python -m space download en_core_web_sm
+   python -m space download es_core_news_sm
+   python -m nltk.downloader punkt punkt_tab
+
+3. Iniciar el servidor web local con Uvicorn:
+   ```bash
+   univorn api:app --host 0.0.0.0 --port 8000
+
+## 📊 Estructura del Contrato de Datos (Excel)
+
+Para entrenar un nuevo modelo ontologico, el sistema espera un archivo .xlsx estructurado. 
+La primera fila debe contener la cabeceras. Por defecto, el sistema utiliza:
+
+* **Concept:** Identificador numérico jerárquico del nodo (ej. 1, 1.1, 1.2).
+* **Description:** Texto teórico ideal que define la semántica de ese concepto.
+
+`Nota: Los nombres exactos de estas dos columnas pueden cofigurarse y mapearse dinámicamente desde el formulario de la interfaz web antes de iniciar el entrenamiento`
+
+## 📄 Licencia y autoría
+
+Desarrollado por **Alejandro Romero Delgado** como trabajo de Fin de Grado(TFG)- Ingeniería Informática en Sistemas de Información (2026)
